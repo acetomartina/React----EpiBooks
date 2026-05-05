@@ -2,16 +2,12 @@ import { Component } from 'react'
 import { Card, Badge } from 'react-bootstrap'
 
 class SingleBook extends Component {
-  state = {
-    selected: false,
-  }
-
-  render() {
+render() {
     return (
       <Card
-        onClick={() => this.setState({ selected: !this.state.selected })}
+      onClick={() => this.props.setSelectedBook(this.props.book.asin)}
         className={
-          this.state.selected
+          this.props.selectedBook === this.props.book.asin
             ? 'h-100 border border-3 border-danger shadow rounded-4 overflow-hidden'
             : 'h-100 border-0 shadow-sm rounded-4 overflow-hidden'
         }
